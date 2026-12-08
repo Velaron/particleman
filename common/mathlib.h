@@ -79,7 +79,7 @@ typedef union DLONG {
 
 extern DLONG	dlong;
 
-#ifdef _WIN32
+#if defined(_MSC_VER) && !defined(_WIN64)
 void __inline set_fpu_cw(void)
 {
 _asm	
@@ -109,7 +109,7 @@ void __inline restore_fpu_cw(void)
 }
 #else
 #define set_fpu_cw() /* */
-#define quick_ftol(f) ftol(f)
+#define quick_ftol(f) ((int)(f))
 #define restore_fpu_cw() /* */
 #endif
 
